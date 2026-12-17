@@ -46,7 +46,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --ink: #0c0f0a;
@@ -222,7 +222,7 @@ a { text-decoration: none; color: inherit; }
 .process-steps { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; margin-top: 56px; position: relative; }
 .process-steps::before { content: ''; position: absolute; top: 32px; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,150,42,.3), rgba(201,150,42,.7), rgba(201,150,42,.3), transparent); }
 .process-step { text-align: center; padding: 0 14px; }
-.process-num { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.04); border: 1.5px solid rgba(201,150,42,.5); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-family: var(--font-d); font-size: 20px; font-weight: 700; color: var(--gold2); position: relative; z-index: 1; }
+.process-num { width: 64px; height: 64px; border-radius: 50%; background: #11140f; border: 1.5px solid rgba(201,150,42,.5); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-family: var(--font-d); font-size: 20px; font-weight: 700; color: var(--gold2); position: relative; z-index: 1; }
 .process-step-title { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
 .process-step-desc { font-size: 12px; color: rgba(255,255,255,.45); line-height: 1.7; }
 
@@ -351,19 +351,108 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+/* ===== UI ENHANCEMENT ===== */
+.ico { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; vertical-align: -.2em; }
+.ico.f { fill: currentColor; stroke: none; }
+.logo-icon .ico { width: 20px; height: 20px; color: #fff; }
+.mono, .tag-head, .tag-cap, .gauge-cap, .t-lbl, .eyebrow { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.eyebrow { font-weight: 500; letter-spacing: .16em; }
+.btn .ico { width: 16px; height: 16px; }
+.btn { box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+.btn-ember { box-shadow: 0 6px 20px rgba(184,74,26,.28); }
+
+/* hero */
+.hero { height: auto; min-height: 100vh; }
+.hero-img { background: radial-gradient(ellipse 55% 60% at 78% 45%, rgba(184,74,26,.28), transparent 65%), radial-gradient(ellipse 40% 45% at 8% 95%, rgba(201,150,42,.14), transparent 60%), linear-gradient(160deg, #080e18 0%, #0c1520 55%, #120a08 100%); }
+.hero-img::before { background: repeating-linear-gradient(0deg, transparent, transparent 63px, rgba(255,255,255,.035) 64px), repeating-linear-gradient(90deg, transparent, transparent 63px, rgba(255,255,255,.035) 64px); mask-image: radial-gradient(ellipse 80% 80% at 60% 45%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 80% 80% at 60% 45%, #000 20%, transparent 75%); }
+.hero-grad { background: linear-gradient(to bottom, rgba(8,14,24,.35) 0%, transparent 30%, transparent 70%, rgba(8,14,24,.6) 100%); }
+.hero-body { padding: 110px 0 70px; }
+.hero-body .wrap { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 56px; align-items: center; width: 100%; }
+.hero-text { max-width: 620px; }
+.hero-gauge { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.gauge { width: min(100%, 380px); height: auto; filter: drop-shadow(0 30px 60px rgba(184,74,26,.35)); }
+.gauge .needle { transform-box: view-box; transform-origin: 160px 160px; transform: rotate(16deg); animation: sweep 2.4s cubic-bezier(.2,.8,.25,1) .3s both; }
+@keyframes sweep { 0% { transform: rotate(-135deg); } 62% { transform: rotate(30deg); } 80% { transform: rotate(8deg); } 100% { transform: rotate(16deg); } }
+.gauge-cap { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-top: 10px; }
+.gauge-link { font-size: 14px; font-weight: 600; color: var(--gold2); border-bottom: 1px solid rgba(232,184,64,.4); padding-bottom: 2px; transition: border-color .2s; }
+.gauge-link:hover { border-color: var(--gold2); }
+
+/* trust bar */
+.t-lbl { font-size: 11px; line-height: 1.5; letter-spacing: .02em; }
+.t-num { color: var(--ink); }
+
+/* about: service tag */
+.tag-wrap { position: relative; min-height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; border-radius: var(--r-lg); background-color: var(--cream-dark); background-image: radial-gradient(rgba(12,15,10,.12) 1px, transparent 1.2px); background-size: 18px 18px; padding: 40px 20px; }
+.tag-card { position: relative; width: min(100%, 340px); background: #fffdf8; border: 1px solid var(--border); border-radius: 14px; padding: 44px 26px 24px; transform: rotate(-2deg); box-shadow: 0 24px 50px -18px rgba(12,15,10,.3), 0 2px 0 rgba(12,15,10,.04); }
+.tag-hole { position: absolute; top: 14px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--cream-dark); box-shadow: inset 0 1px 3px rgba(12,15,10,.35); }
+.tag-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--stone); padding-bottom: 12px; border-bottom: 1px dashed var(--stone-lt); margin-bottom: 14px; }
+.tag-head span:last-child { color: var(--ember); font-weight: 500; }
+.tag-list { list-style: none; display: grid; gap: 12px; }
+.tag-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--ink); line-height: 1.45; }
+.tag-list .ico { width: 18px; height: 18px; padding: 2px; border-radius: 50%; background: #2f9e5b; color: #fff; stroke-width: 3; margin-top: 1px; }
+.tag-foot { display: flex; align-items: flex-end; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--stone-lt); font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--stone); }
+.tag-blank { flex: 1; border-bottom: 1px solid var(--stone); height: 14px; }
+.tag-cap { font-size: 11px; letter-spacing: .08em; color: var(--stone); text-transform: uppercase; text-align: center; }
+.proof-card-icon { color: var(--ember); }
+.proof-card-icon .ico { width: 22px; height: 22px; }
+
+/* services */
+.svc-thumb.ic { height: 150px; display: grid; place-items: center; background: radial-gradient(circle at 50% 120%, rgba(184,74,26,.38), transparent 60%), linear-gradient(160deg, #0c1520, #101e33); position: relative; overflow: hidden; }
+.svc-thumb.ic::before { content: ''; position: absolute; width: 230px; height: 230px; border-radius: 50%; border: 1px solid rgba(232,184,64,.16); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.svc-thumb.ic::after { content: ''; position: absolute; width: 150px; height: 150px; border-radius: 50%; border: 1px dashed rgba(232,184,64,.22); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.svc-big { width: 58px; height: 58px; fill: none; stroke: var(--gold2); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; position: relative; z-index: 1; transition: transform .35s; }
+.svc-card:hover .svc-big { transform: scale(1.1) rotate(-4deg); }
+.svc-card { transition: transform .22s, box-shadow .22s, border-color .22s; }
+.svc-card:hover { border-color: rgba(184,74,26,.45); }
+.svc-name { margin-top: 2px; }
+.svc-go { display: inline-flex; align-items: center; gap: 6px; }
+
+/* why */
+.why-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: var(--ember-lt); color: var(--ember); margin-bottom: 14px; }
+.why-icon .ico { width: 22px; height: 22px; }
+.why-card:hover { border-color: rgba(184,74,26,.35); }
+
+/* who we serve */
+.serve-ico { width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; background: var(--navy); color: var(--gold2); font-size: 22px; }
+.serve-ico .ico { width: 22px; height: 22px; }
+.serve-card { transition: border-color .2s, transform .2s; }
+.serve-card:hover { border-color: rgba(184,74,26,.4); transform: translateY(-2px); }
+
+/* contact + footer icons */
+.c-icon { color: var(--gold2); }
+.c-icon .ico { width: 20px; height: 20px; }
+.f-contact-icon { display: inline-flex; color: var(--ember); }
+.f-contact-icon .ico { width: 14px; height: 14px; }
+.f-brand-name .ico { width: 20px; height: 20px; vertical-align: -3px; }
+.wa-btn .ico { width: 28px; height: 28px; color: #fff; }
+.callbar .ico { width: 17px; height: 17px; margin-right: 4px; }
+.nav-phone .ico { width: 15px; height: 15px; }
+
+/* scroll reveal */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .hero-body .wrap { grid-template-columns: 1fr; gap: 36px; }
+  .hero-body { padding: 96px 0 56px; }
+  .gauge { width: min(78%, 300px); }
+  .tag-wrap { min-height: 440px; }
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-flame" viewBox="0 0 64 64"><path d="M33 8c2 9-8 13-8 24 0 5 3 8 7 8s7-3 7-8c0-3-1-5-3-8 7 3 11 9 11 17 0 9-7 15-15 15S16 50 16 40c0-12 14-18 17-32z" fill="currentColor" stroke="none"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor" stroke="none"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a5 5 0 0 0 0-10"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11l2 2 4-4"/></symbol><symbol id="i-filecheck" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><rect x="5.5" y="9.5" width="9" height="12.5" rx="3"/><path d="M10 9.5V6M6.5 6h7M13.5 7.5c3.2 0 4.5 1.6 4.5 4.2V16"/><circle cx="10" cy="13.5" r="1.3"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V9l6 4V9l6 4V4h6v17z"/><path d="M7 17h2M12 17h2M17 17h2"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></symbol><symbol id="i-hardhat" viewBox="0 0 24 24"><path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M12 8V5M10 5h4"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></symbol></defs></svg>
+
 
 <!-- WA FLOAT -->
-<a href="https://wa.me/917304526292?text=Hello%20All%20Fire%20Solution%2C%20I%20need%20fire%20safety%20service." class="wa-btn" target="_blank" aria-label="WhatsApp Us">💬</a>
+<a href="https://wa.me/917304526292?text=Hello%20All%20Fire%20Solution%2C%20I%20need%20fire%20safety%20service." class="wa-btn" target="_blank" aria-label="WhatsApp Us"><svg class="ico f" aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <!-- NAV -->
 <nav class="nav" id="nav">
   <div class="wrap">
     <div class="nav-inner">
       <a href="/" class="logo">
-        <div class="logo-icon">🔥</div>
+        <div class="logo-icon"><svg class="ico logo-fl" aria-hidden="true"><use href="#i-flame"/></svg></div>
         <div>
           <div class="logo-name">All Fire Solution</div>
           <div class="logo-tag">Fire Safety Specialists</div>
@@ -378,7 +467,7 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-right">
-        <a href="tel:+917304526292" class="nav-phone">📞 +91 73045 26292</a>
+        <a href="tel:+917304526292" class="nav-phone"><svg class="ico " aria-hidden="true"><use href="#i-phone"/></svg> +91 73045 26292</a>
         <a href="https://wa.me/917304526292" class="btn btn-wa" style="padding:10px 18px;font-size:12px" target="_blank" rel="noopener">WhatsApp Us</a>
       </div>
     </div>
@@ -388,13 +477,8 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
 <!-- HERO -->
 <section class="hero">
   <div class="hero-img">
-    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=90&auto=format&fit=crop" alt="Fire safety equipment and service" loading="eager" fetchpriority="high">
   </div>
   <div class="hero-grad"></div>
-  <!-- Decorative right-side visual -->
-  <div style="position:absolute;right:6%;top:50%;transform:translateY(-50%);z-index:4;opacity:0.18;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:0">
-    <div style="font-size:180px;line-height:1;filter:blur(2px)">🔥</div>
-  </div>
   <div class="hero-body">
     <div class="wrap">
       <div class="hero-text">
@@ -407,10 +491,25 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
         <div class="hero-actions">
           <a href="#services" class="btn btn-ember">Explore Services</a>
           <a href="https://wa.me/917304526292?text=Hello%20All%20Fire%20Solution%2C%20I%20need%20fire%20safety%20service." class="btn btn-wa" target="_blank" rel="noopener">
-            💬 WhatsApp Now
+            <svg class="ico f" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp Now
           </a>
           <a href="#about" class="btn btn-outline-w">Our Story</a>
         </div>
+      </div>
+      <div class="hero-gauge">
+        <svg class="gauge" viewBox="0 0 320 320" role="img" aria-label="Fire extinguisher pressure gauge with the needle in the green zone">
+          <circle cx="160" cy="160" r="152" fill="#0c1520" stroke="#c9962a" stroke-width="3"/>
+          <circle cx="160" cy="160" r="140" fill="none" stroke="#c9962a" stroke-opacity=".25"/>
+          <path d="M92.1 227.9A96 96 0 0 1 64.9 173.4" fill="none" stroke="#c0392b" stroke-width="16"/><path d="M64.9 173.4A96 96 0 0 1 251.3 130.3" fill="none" stroke="#2f9e5b" stroke-width="16"/><path d="M251.3 130.3A96 96 0 0 1 227.9 227.9" fill="none" stroke="#c0392b" stroke-width="16"/>
+          <line x1="80.8" y1="239.2" x2="72.3" y2="247.7" stroke="#f6f3ee" stroke-opacity="0.7" stroke-width="2"/><line x1="59.5" y1="218.0" x2="52.6" y2="222.0" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="48.0" y1="190.0" x2="40.2" y2="192.1" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="48.0" y1="160.0" x2="36.0" y2="160.0" stroke="#f6f3ee" stroke-opacity="0.7" stroke-width="2"/><line x1="48.0" y1="130.0" x2="40.2" y2="127.9" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="59.5" y1="102.0" x2="52.6" y2="98.0" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="80.8" y1="80.8" x2="72.3" y2="72.3" stroke="#f6f3ee" stroke-opacity="0.7" stroke-width="2"/><line x1="102.0" y1="59.5" x2="98.0" y2="52.6" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="130.0" y1="48.0" x2="127.9" y2="40.2" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="160.0" y1="48.0" x2="160.0" y2="36.0" stroke="#f6f3ee" stroke-opacity="0.7" stroke-width="2"/><line x1="190.0" y1="48.0" x2="192.1" y2="40.2" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="218.0" y1="59.5" x2="222.0" y2="52.6" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="239.2" y1="80.8" x2="247.7" y2="72.3" stroke="#f6f3ee" stroke-opacity="0.7" stroke-width="2"/><line x1="260.5" y1="102.0" x2="267.4" y2="98.0" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="272.0" y1="130.0" x2="279.8" y2="127.9" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="272.0" y1="160.0" x2="284.0" y2="160.0" stroke="#f6f3ee" stroke-opacity="0.7" stroke-width="2"/><line x1="272.0" y1="190.0" x2="279.8" y2="192.1" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="260.5" y1="218.0" x2="267.4" y2="222.0" stroke="#f6f3ee" stroke-opacity="0.35" stroke-width="1.2"/><line x1="239.2" y1="239.2" x2="247.7" y2="247.7" stroke="#f6f3ee" stroke-opacity="0.7" stroke-width="2"/>
+          <text x="160" y="214" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="15" fill="#e8b840">All Fire</text>
+          <text x="160" y="231" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="15" fill="#e8b840">Solution</text>
+          <text x="160" y="262" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="2" fill="#f6f3ee" fill-opacity=".55">OPERABLE RANGE</text>
+          <g class="needle"><path d="M156 184L160 44L164 184z" fill="#f6f3ee"/><path d="M158 184L160 44L162 184z" fill="#b84a1a"/></g>
+          <circle cx="160" cy="160" r="12" fill="#c9962a"/><circle cx="160" cy="160" r="4.5" fill="#0c1520"/>
+        </svg>
+        <p class="gauge-cap">Is your needle in the green?</p>
+        <a href="#enquiry" class="gauge-link">Get yours checked →</a>
       </div>
     </div>
   </div>
@@ -456,17 +555,20 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
 <section class="about" id="about">
   <div class="wrap">
     <div class="about-grid">
-      <div class="mosaic">
-        <div class="mosaic-a">
-          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=900&q=85&auto=format&fit=crop" alt="Fire extinguisher professional service Prayagraj" loading="lazy">
+      <div class="tag-wrap">
+        <div class="tag-card">
+          <div class="tag-hole"></div>
+          <div class="tag-head"><span>SERVICE TAG</span><span>All Fire Solution</span></div>
+          <ul class="tag-list">
+            <li><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg><span>Pressure gauge reads in the green</span></li>
+            <li><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg><span>Safety pin and seal intact</span></li>
+            <li><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg><span>Hose and nozzle clear</span></li>
+            <li><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg><span>Body free of rust and dents</span></li>
+            <li><svg class="ico " aria-hidden="true"><use href="#i-check"/></svg><span>Weight and refill date noted</span></li>
+          </ul>
+          <div class="tag-foot"><span>Next service due</span><span class="tag-blank"></span></div>
         </div>
-        <div class="mosaic-b">
-          <img src="https://images.unsplash.com/photo-1563514227147-6d2af8e09c8c?w=600&q=85&auto=format&fit=crop" alt="Fire safety equipment inspection" loading="lazy">
-        </div>
-        <div class="mosaic-chip">
-          <div class="mosaic-chip-n">Local</div>
-          <div class="mosaic-chip-l">Prayagraj team</div>
-        </div>
+        <p class="tag-cap">A typical check when we service an extinguisher</p>
       </div>
       <div class="about-copy">
         <span class="eyebrow">Who We Are</span>
@@ -476,22 +578,22 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
         <p><strong>All Fire Solution was built differently.</strong> Founded by Arashad Kadari in Prayagraj, we handle everything — from the first supply to annual maintenance, safety audits and Fire NOC paperwork. One team, total accountability.</p>
         <div class="proof-row">
           <div class="proof-card">
-            <div class="proof-card-icon">📍</div>
+            <div class="proof-card-icon"><svg class="ico " aria-hidden="true"><use href="#i-pin"/></svg></div>
             <div class="proof-card-title">Prayagraj Office</div>
             <div class="proof-card-desc">Local and reachable before and after every service</div>
           </div>
           <div class="proof-card">
-            <div class="proof-card-icon">🛡️</div>
+            <div class="proof-card-icon"><svg class="ico " aria-hidden="true"><use href="#i-rupee"/></svg></div>
             <div class="proof-card-title">Price Before Work</div>
             <div class="proof-card-desc">You get the quote first. Nothing added on site.</div>
           </div>
           <div class="proof-card">
-            <div class="proof-card-icon">⚡</div>
+            <div class="proof-card-icon"><svg class="ico " aria-hidden="true"><use href="#i-zap"/></svg></div>
             <div class="proof-card-title">Quick Response</div>
             <div class="proof-card-desc">Call or WhatsApp. Urgent refills are prioritised.</div>
           </div>
           <div class="proof-card">
-            <div class="proof-card-icon">🕐</div>
+            <div class="proof-card-icon"><svg class="ico " aria-hidden="true"><use href="#i-user"/></svg></div>
             <div class="proof-card-title">Direct Contact</div>
             <div class="proof-card-desc">You talk to the owner, not a call centre.</div>
           </div>
@@ -517,12 +619,8 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
     </div>
     <div class="svc-grid">
       <div class="svc-card">
-        <div class="svc-thumb">
-          <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=700&q=80&auto=format&fit=crop" alt="Fire extinguisher supply Prayagraj" loading="lazy">
-          
-        </div>
+        <div class="svc-thumb ic"><svg class="svc-big" aria-hidden="true"><use href="#i-ext"/></svg></div>
         <div class="svc-body">
-          <div class="svc-icon">🧯</div>
           <div class="svc-name">Supply & Installation</div>
           <div class="svc-desc">Fire extinguishers in DCP, CO₂, Foam, Water and Clean Agent types. We help you pick the right type and size for your premises.</div>
           <div class="svc-tags"><span class="svc-tag">All Types</span><span class="svc-tag">Right Size</span><span class="svc-tag">Bulk Orders</span></div>
@@ -530,12 +628,8 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
         </div>
       </div>
       <div class="svc-card">
-        <div class="svc-thumb">
-          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=80&auto=format&fit=crop" alt="Fire extinguisher refilling maintenance" loading="lazy">
-          <span class="svc-pill">On-Site</span>
-        </div>
+        <div class="svc-thumb ic"><svg class="svc-big" aria-hidden="true"><use href="#i-wrench"/></svg></div>
         <div class="svc-body">
-          <div class="svc-icon">⚙️</div>
           <div class="svc-name">Refilling & Maintenance</div>
           <div class="svc-desc">On-site refilling, pressure testing, valve replacement and full servicing with proper refill material. Call us to schedule.</div>
           <div class="svc-tags"><span class="svc-tag">Refilling</span><span class="svc-tag">Pressure Testing</span><span class="svc-tag">Servicing</span></div>
@@ -543,12 +637,8 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
         </div>
       </div>
       <div class="svc-card">
-        <div class="svc-thumb">
-          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=80&auto=format&fit=crop" alt="Annual Maintenance Contract AMC fire safety" loading="lazy">
-          
-        </div>
+        <div class="svc-thumb ic"><svg class="svc-big" aria-hidden="true"><use href="#i-calendar"/></svg></div>
         <div class="svc-body">
-          <div class="svc-icon">📋</div>
           <div class="svc-name">AMC Services</div>
           <div class="svc-desc">Yearly maintenance contract with scheduled checks and refilling when due, so your extinguishers are always ready. Terms are set after a site visit.</div>
           <div class="svc-tags"><span class="svc-tag">Annual Contract</span><span class="svc-tag">Scheduled Checks</span><span class="svc-tag">Service Record</span></div>
@@ -556,11 +646,8 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
         </div>
       </div>
       <div class="svc-card">
-        <div class="svc-thumb">
-          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=80&auto=format&fit=crop" alt="Fire safety audit premises inspection" loading="lazy">
-        </div>
+        <div class="svc-thumb ic"><svg class="svc-big" aria-hidden="true"><use href="#i-search"/></svg></div>
         <div class="svc-body">
-          <div class="svc-icon">🔍</div>
           <div class="svc-name">Fire Safety Audit</div>
           <div class="svc-desc">We inspect your premises and tell you what fire safety equipment is missing or due, with clear recommendations.</div>
           <div class="svc-tags"><span class="svc-tag">Site Inspection</span><span class="svc-tag">Recommendations</span></div>
@@ -568,11 +655,8 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
         </div>
       </div>
       <div class="svc-card">
-        <div class="svc-thumb">
-          <img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=700&q=80&auto=format&fit=crop" alt="Fire NOC assistance documentation" loading="lazy">
-        </div>
+        <div class="svc-thumb ic"><svg class="svc-big" aria-hidden="true"><use href="#i-filecheck"/></svg></div>
         <div class="svc-body">
-          <div class="svc-icon">📜</div>
           <div class="svc-name">Fire NOC Assistance</div>
           <div class="svc-desc">Help with the paperwork and equipment side of getting a Fire NOC from the Fire Department. Final approval is decided by the department.</div>
           <div class="svc-tags"><span class="svc-tag">Documentation</span><span class="svc-tag">Hassle Free</span></div>
@@ -580,11 +664,8 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
         </div>
       </div>
       <div class="svc-card">
-        <div class="svc-thumb">
-          <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=700&q=80&auto=format&fit=crop" alt="Industrial fire safety supply Uttar Pradesh" loading="lazy">
-        </div>
+        <div class="svc-thumb ic"><svg class="svc-big" aria-hidden="true"><use href="#i-factory"/></svg></div>
         <div class="svc-body">
-          <div class="svc-icon">🏭</div>
           <div class="svc-name">Industrial Supply</div>
           <div class="svc-desc">Bulk supply for factories, warehouses, construction sites and industrial units, with installation support.</div>
           <div class="svc-tags"><span class="svc-tag">Bulk Orders</span><span class="svc-tag">Installation</span></div>
@@ -606,37 +687,37 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
         <p class="lead" style="margin-bottom:28px">Supply, refilling and maintenance from one local team, so you deal with one person for everything.</p>
         <div style="display:flex;flex-direction:column;gap:10px">
           <a href="#contact" class="btn btn-dark">Get Free Quote</a>
-          <a href="tel:+917304526292" class="btn btn-outline">📞 Call Now</a>
+          <a href="tel:+917304526292" class="btn btn-outline"><svg class="ico " aria-hidden="true"><use href="#i-phone"/></svg> Call Now</a>
         </div>
       </div>
       <div class="why-grid">
         <div class="why-card">
-          <div class="why-icon">✅</div>
+          <div class="why-icon"><svg class="ico " aria-hidden="true"><use href="#i-shield"/></svg></div>
           <div class="why-name">Right Product for Your Risk</div>
           <p class="why-desc">Electrical, oil or paper fire? We help you choose the correct extinguisher type and capacity. Ask us about ISI-marked models.</p>
         </div>
         <div class="why-card">
-          <div class="why-icon">⚡</div>
+          <div class="why-icon"><svg class="ico " aria-hidden="true"><use href="#i-zap"/></svg></div>
           <div class="why-name">Urgent Refills Prioritised</div>
           <p class="why-desc">Extinguisher expired or used? Call us and we will schedule your refill as early as we can.</p>
         </div>
         <div class="why-card">
-          <div class="why-icon">💰</div>
+          <div class="why-icon"><svg class="ico " aria-hidden="true"><use href="#i-rupee"/></svg></div>
           <div class="why-name">Transparent Pricing</div>
           <p class="why-desc">You get the price before the work starts. Proper bill for every job.</p>
         </div>
         <div class="why-card">
-          <div class="why-icon">🎓</div>
+          <div class="why-icon"><svg class="ico " aria-hidden="true"><use href="#i-wrench"/></svg></div>
           <div class="why-name">Hands-On Service</div>
           <p class="why-desc">Refilling, pressure checks and servicing done carefully, from a single extinguisher to a full premises.</p>
         </div>
         <div class="why-card">
-          <div class="why-icon">📍</div>
+          <div class="why-icon"><svg class="ico " aria-hidden="true"><use href="#i-pin"/></svg></div>
           <div class="why-name">Prayagraj-Based Team</div>
           <p class="why-desc">We live and work here, so follow-ups and repeat service are easy.</p>
         </div>
         <div class="why-card">
-          <div class="why-icon">🕐</div>
+          <div class="why-icon"><svg class="ico " aria-hidden="true"><use href="#i-chat"/></svg></div>
           <div class="why-name">Call or WhatsApp</div>
           <p class="why-desc">Send your requirement on WhatsApp, or call Mon–Sat 9 AM to 7 PM. A real person replies.</p>
         </div>
@@ -691,12 +772,12 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
       <div><span class="eyebrow">Who We Work With</span><h2 class="h-display">Fire Safety for Every Kind of Premises</h2></div>
     </div>
     <div class="serve-grid">
-      <div class="serve-card"><div class="serve-ico">🏭</div><div><div class="serve-name">Factories &amp; Warehouses</div><div class="serve-desc">Bulk supply, refilling and AMC for industrial units.</div></div></div>
-      <div class="serve-card"><div class="serve-ico">🏨</div><div><div class="serve-name">Hotels &amp; Restaurants</div><div class="serve-desc">Kitchen and electrical fire protection, plus Fire NOC help.</div></div></div>
-      <div class="serve-card"><div class="serve-ico">🏫</div><div><div class="serve-name">Schools &amp; Hospitals</div><div class="serve-desc">Regular checks and refills so equipment is ready when needed.</div></div></div>
-      <div class="serve-card"><div class="serve-ico">🏢</div><div><div class="serve-name">Offices &amp; Shops</div><div class="serve-desc">The right extinguisher type and size for your space.</div></div></div>
-      <div class="serve-card"><div class="serve-ico">🏗️</div><div><div class="serve-name">Construction Sites</div><div class="serve-desc">Quick supply for sites that need cover now.</div></div></div>
-      <div class="serve-card"><div class="serve-ico">🏠</div><div><div class="serve-name">Homes &amp; Vehicles</div><div class="serve-desc">Small extinguishers for kitchens, cars and shops.</div></div></div>
+      <div class="serve-card"><div class="serve-ico"><svg class="ico " aria-hidden="true"><use href="#i-factory"/></svg></div><div><div class="serve-name">Factories &amp; Warehouses</div><div class="serve-desc">Bulk supply, refilling and AMC for industrial units.</div></div></div>
+      <div class="serve-card"><div class="serve-ico"><svg class="ico " aria-hidden="true"><use href="#i-bed"/></svg></div><div><div class="serve-name">Hotels &amp; Restaurants</div><div class="serve-desc">Kitchen and electrical fire protection, plus Fire NOC help.</div></div></div>
+      <div class="serve-card"><div class="serve-ico"><svg class="ico " aria-hidden="true"><use href="#i-cross"/></svg></div><div><div class="serve-name">Schools &amp; Hospitals</div><div class="serve-desc">Regular checks and refills so equipment is ready when needed.</div></div></div>
+      <div class="serve-card"><div class="serve-ico"><svg class="ico " aria-hidden="true"><use href="#i-building"/></svg></div><div><div class="serve-name">Offices &amp; Shops</div><div class="serve-desc">The right extinguisher type and size for your space.</div></div></div>
+      <div class="serve-card"><div class="serve-ico"><svg class="ico " aria-hidden="true"><use href="#i-hardhat"/></svg></div><div><div class="serve-name">Construction Sites</div><div class="serve-desc">Quick supply for sites that need cover now.</div></div></div>
+      <div class="serve-card"><div class="serve-ico"><svg class="ico " aria-hidden="true"><use href="#i-home"/></svg></div><div><div class="serve-name">Homes &amp; Vehicles</div><div class="serve-desc">Small extinguishers for kitchens, cars and shops.</div></div></div>
     </div>
   </div>
 </section>
@@ -710,7 +791,7 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
         <h2 class="h-display">Everything You Need to Know</h2>
         <div class="divider"></div>
         <p class="lead" style="margin-bottom:28px">Still have questions? Ask us on WhatsApp or call.</p>
-        <a href="https://wa.me/917304526292?text=Hello%2C%20I%20have%20a%20question%20about%20fire%20safety" class="btn btn-dark" target="_blank" rel="noopener">💬 Ask on WhatsApp</a>
+        <a href="https://wa.me/917304526292?text=Hello%2C%20I%20have%20a%20question%20about%20fire%20safety" class="btn btn-dark" target="_blank" rel="noopener"><svg class="ico f" aria-hidden="true"><use href="#i-wa"/></svg> Ask on WhatsApp</a>
       </div>
       <div class="faq-list">
         <div class="faq-item">
@@ -783,25 +864,25 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
         <h2 class="cta-title">Request a Free Quote Today</h2>
         <p class="cta-sub">Talk to Arashad Kadari directly. You get a clear quote before any work starts.</p>
         <div class="cta-actions">
-          <a href="https://wa.me/917304526292?text=Hello%20All%20Fire%20Solution%2C%20I%20need%20fire%20safety%20service." class="btn btn-wa" target="_blank" rel="noopener">💬 WhatsApp Now</a>
+          <a href="https://wa.me/917304526292?text=Hello%20All%20Fire%20Solution%2C%20I%20need%20fire%20safety%20service." class="btn btn-wa" target="_blank" rel="noopener"><svg class="ico f" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp Now</a>
           <a href="#services" class="btn btn-outline-w">Browse Services</a>
         </div>
       </div>
       <div class="cta-contacts">
         <a href="tel:+917304526292" class="c-card">
-          <div class="c-icon">📞</div>
+          <div class="c-icon"><svg class="ico " aria-hidden="true"><use href="#i-phone"/></svg></div>
           <div><div class="c-lbl">Primary Phone</div><div class="c-val">+91 73045 26292</div></div>
         </a>
         <a href="tel:+916386176499" class="c-card">
-          <div class="c-icon">📞</div>
+          <div class="c-icon"><svg class="ico " aria-hidden="true"><use href="#i-phone"/></svg></div>
           <div><div class="c-lbl">Alternate Phone</div><div class="c-val">+91 63861 76499</div></div>
         </a>
         <a href="mailto:allfiresolution8256@gmail.com" class="c-card">
-          <div class="c-icon">✉️</div>
+          <div class="c-icon"><svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></div>
           <div><div class="c-lbl">Email</div><div class="c-val">allfiresolution8256@gmail.com</div></div>
         </a>
         <div class="c-card">
-          <div class="c-icon">⏰</div>
+          <div class="c-icon"><svg class="ico " aria-hidden="true"><use href="#i-clock"/></svg></div>
           <div><div class="c-lbl">Working Hours</div><div class="c-val">Mon–Sat, 9 AM – 7 PM</div></div>
         </div>
       </div>
@@ -814,12 +895,12 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="f-brand-name">🔥 All Fire Solution</div>
+        <div class="f-brand-name"><span style="color:var(--gold2);display:inline-flex"><svg class="ico f" aria-hidden="true"><use href="#i-flame"/></svg></span> All Fire Solution</div>
         <p class="f-brand-desc">Fire extinguisher supply, refilling, AMC, safety audit and Fire NOC assistance for businesses and homes in Prayagraj.</p>
-        <div class="f-contact"><span class="f-contact-icon">📍</span> Prayagraj, Uttar Pradesh, India</div>
-        <div class="f-contact"><span class="f-contact-icon">📞</span><a href="tel:+917304526292" style="color:rgba(255,255,255,.5)">+91 73045 26292</a></div>
-        <div class="f-contact"><span class="f-contact-icon">📞</span><a href="tel:+916386176499" style="color:rgba(255,255,255,.5)">+91 63861 76499</a></div>
-        <div class="f-contact"><span class="f-contact-icon">✉️</span><a href="mailto:allfiresolution8256@gmail.com" style="color:rgba(255,255,255,.5)">allfiresolution8256@gmail.com</a></div>
+        <div class="f-contact"><span class="f-contact-icon"><svg class="ico " aria-hidden="true"><use href="#i-pin"/></svg></span> Prayagraj, Uttar Pradesh, India</div>
+        <div class="f-contact"><span class="f-contact-icon"><svg class="ico " aria-hidden="true"><use href="#i-phone"/></svg></span><a href="tel:+917304526292" style="color:rgba(255,255,255,.5)">+91 73045 26292</a></div>
+        <div class="f-contact"><span class="f-contact-icon"><svg class="ico " aria-hidden="true"><use href="#i-phone"/></svg></span><a href="tel:+916386176499" style="color:rgba(255,255,255,.5)">+91 63861 76499</a></div>
+        <div class="f-contact"><span class="f-contact-icon"><svg class="ico " aria-hidden="true"><use href="#i-mail"/></svg></span><a href="mailto:allfiresolution8256@gmail.com" style="color:rgba(255,255,255,.5)">allfiresolution8256@gmail.com</a></div>
       </div>
       <div>
         <div class="f-col-title">Our Services</div>
@@ -861,7 +942,7 @@ a:focus-visible, button:focus-visible, .faq-q:focus-visible { outline: 2px solid
   </div>
 </footer>
 
-<div class="callbar"><a class="cb-call" href="tel:+917304526292">📞 Call Now</a><a class="cb-wa" href="https://wa.me/917304526292?text=Hello%20All%20Fire%20Solution%2C%20I%20need%20fire%20safety%20service." target="_blank" rel="noopener">💬 WhatsApp</a></div>
+<div class="callbar"><a class="cb-call" href="tel:+917304526292"><svg class="ico " aria-hidden="true"><use href="#i-phone"/></svg> Call Now</a><a class="cb-wa" href="https://wa.me/917304526292?text=Hello%20All%20Fire%20Solution%2C%20I%20need%20fire%20safety%20service." target="_blank" rel="noopener"><svg class="ico f" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a></div>
 
 <script>
 window.addEventListener('scroll', () => {
@@ -883,6 +964,14 @@ document.getElementById('enqForm').addEventListener('submit', function (e) {
     '\nService: ' + f.service.value + (f.message.value ? '\nDetails: ' + f.message.value : '');
   window.open('https://wa.me/917304526292?text=' + encodeURIComponent(text), '_blank', 'noopener');
 });
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var els = document.querySelectorAll('.svc-card, .why-card, .serve-card, .faq-item, .process-step, .t-stat, .proof-card, .c-card');
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(function (el, i) { el.classList.add('rv'); el.style.transitionDelay = ((i % 3) * 70) + 'ms'; io.observe(el); });
+})();
 </script>
 </body>
 </html>
